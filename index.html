@@ -118,7 +118,7 @@ dialog div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <main class="wrap">
-<div class="hero"><button type="button" id="music" aria-label="Muziek aan of uit">♪</button><h1><span>✦</span> Onze DateWereld <span>✦</span></h1><button id="pick">Kies een date voor ons</button></div>
+<div class="hero"><button type="button" id="music" aria-label="Muziek aan of uit">♪</button><h1><span>✦</span> Onze Date<b style="font-weight:400;margin-left:.12em">W</b>ereld <span>✦</span></h1><div class="meds"><button type="button" id="pick" class="med"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M12 12h.01M15.5 15.5h.01" stroke-width="2.6"/></svg></i>Kies voor ons</button><button type="button" id="new" class="med" onclick="document.getElementById('nieuw').showModal()"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Nieuw idee</button></div></div>
 <p id="msg" role="status">Dates ophalen…</p>
 <div class="world">
 <section class="zone" id="z0"><div class="bg" aria-hidden="true"><i style="left:8%"></i><i style="left:27%;animation-delay:-3s"></i><i style="left:52%;animation-delay:-6s"></i><i style="left:71%;animation-delay:-1.5s"></i><i style="left:92%;animation-delay:-7.5s"></i><svg style="left:10px" width="90" height="70" viewBox="0 0 90 70" fill="#24586b"><path d="M26 4L6 62h40zM62 24L46 66h32z"/></svg><svg style="right:14px" width="44" height="56" viewBox="0 0 44 56"><circle cx="22" cy="40" r="15" fill="#fff"/><circle cx="22" cy="18" r="10" fill="#fff"/><path d="M13 26h18" stroke="#ff6f7d" stroke-width="5"/><path d="M22 19l9 2-9 2z" fill="#f2933d"/><path d="M18 15h1M26 15h1" stroke="#222" stroke-width="3"/></svg></div><h2>Eropuit · actief</h2><div class="field"></div></section>
@@ -132,12 +132,7 @@ dialog div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top
 <p><b>♥</b> Deze wil ik heel graag!</p>
 <p><b>Meer</b> voor de info, een ander vak of jullie cijfers.</p>
 </div>
-  <form class="add" id="add">
-    <input id="title" placeholder="Nieuw date-idee" required maxlength="120" aria-label="Nieuw date-idee">
-    <input id="note" placeholder="Waar of extra info" maxlength="300" aria-label="Waar of extra info">
-    <select id="zone" aria-label="Plek"><option value="">Vak: automatisch</option><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="4">Grote avonturen</option><option value="3">Thuis · ontspannen</option></select>
-    <button class="b primary">Toevoegen</button>
-  </form>
+  
   <details hidden><summary>Plakken uit onze spreadsheet, of een kopie downloaden</summary>
     <p>Selecteer je cellen, kopieer en plak ze hieronder. Jullie kolommen met vinkje en idee werken direct; de voorkeurkolommen worden overgeslagen. Een kopregel wordt overgeslagen en bestaande dates ook.</p>
     <textarea id="paste" aria-label="Cellen uit de spreadsheet"></textarea>
@@ -147,6 +142,12 @@ dialog div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top
 </main>
 <p id="count">Elke date die jullie doen, komt tot leven.</p><p style="text-align:center"><button class="b" type="button" id="upd" onclick="this.textContent='Bijwerken…';location.replace(location.pathname+'?v='+Date.now())">↻ App bijwerken</button></p><details id="link"><summary>Spreadsheet koppelen</summary><p id="linkState"></p>
 <form class="add" id="linkForm"><input id="api" placeholder="Koppellink" aria-label="Koppellink"><input id="code" placeholder="Geheime code" aria-label="Geheime code"><button class="b primary">Koppelen</button><button class="b" type="button" id="unlink">Ontkoppelen</button></form></details>
+<dialog id="nieuw"><h2>Nieuw date-idee</h2><form class="add" id="add">
+    <input id="title" placeholder="Nieuw date-idee" required maxlength="120" aria-label="Nieuw date-idee">
+    <input id="note" placeholder="Waar of extra info" maxlength="300" aria-label="Waar of extra info">
+    <select id="zone" aria-label="Plek"><option value="">Vak: automatisch</option><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="4">Grote avonturen</option><option value="3">Thuis · ontspannen</option></select>
+    <button class="b primary">Toevoegen</button>
+  </form><p style="text-align:center"><button class="b" type="button" onclick="this.closest('dialog').close()">Sluiten</button></p></dialog>
 <dialog id="vak"><h2>Uit welk vak?</h2><div class="kies"><button class="b" data-z="0">Eropuit · actief</button><button class="b" data-z="1">Eropuit · ontspannen</button><button class="b" data-z="2">Thuis · actief</button><button class="b" data-z="3">Thuis · ontspannen</button><button class="b" data-z="4">Grote avonturen</button><button class="b" data-z="x">Toch niet</button></div></dialog>
 <dialog id="dlg"><h2 id="dT"></h2><p id="dN"></p><label>Vak <select id="dZ"><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="4">Grote avonturen</option><option value="3">Thuis · ontspannen</option></select></label><div id="dQ"><p>Hoe leuk vonden we de date?</p><div id="dR"><label>Chris<select id="r1"></select></label><label>Eline<select id="r2"></select></label></div></div><div>
   <button class="b" id="dUndo">Toch nog niet gedaan</button><button class="b" id="dDel">Verwijderen</button><button class="b primary" id="dClose">Sluiten</button></div></dialog>
@@ -257,7 +258,7 @@ async function write(id,patch){if(!db||!loaded){say('Nog geen verbinding, dus di
 async function create(d){await db.collection('dates').add({note:'',done:false,doneOn:null,created:Date.now(),...d})}
 $('add').onsubmit=async e=>{e.preventDefault();const title=$('title').value.trim();if(!title)return;
   if(!db||!loaded){say('Nog geen verbinding, dus dit is niet opgeslagen.');return}
-  try{await create({title,note:$('note').value.trim(),...($('zone').value&&{zone:+$('zone').value})});if(!MATCH.some(m=>m[0].test(title)))want.add(title);$('add').reset();say('Toegevoegd.');drawNew()}catch(x){fail()}};
+  try{await create({title,note:$('note').value.trim(),...($('zone').value&&{zone:+$('zone').value})});if(!MATCH.some(m=>m[0].test(title)))want.add(title);$('add').reset();$('nieuw').close();say('Toegevoegd.');drawNew()}catch(x){fail()}};
 $('pick').onclick=()=>$('vak').showModal();
 $('vak').onclick=e=>{const z=e.target.dataset.z;if(z===undefined)return;$('vak').close();if(z==='x')return;
   const t=items.filter(i=>!i.done&&zoneOf(i)===+z);if(!t.length){say('In dit vak is niets meer te kiezen.');return}
@@ -292,15 +293,19 @@ $('import').onclick=async()=>{if(!db||!loaded){say('Nog geen verbinding, dus dit
 </script>
 
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>.hero{position:relative;text-align:center;padding:28px 0 18px}.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(38px,11vw,68px);margin:8px 0 14px;text-shadow:0 0 18px #ffb3d1}
 .hero h1 span{font-size:.3em;color:#ffd166;animation:tw 2s ease-in-out infinite alternate}#music{position:absolute;right:6px;top:0;background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:8px;cursor:pointer}
-#pick{font:400 22px 'Great Vibes',cursive;color:#fff3e0;background:rgba(255,255,255,.06);border:1px solid rgba(255,226,154,.45);border-radius:99px;padding:5px 20px;cursor:pointer}
+.meds{display:flex;justify-content:center;gap:34px}
+.med{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#ffe3ea;font:italic 600 15px 'Cormorant Garamond',serif;cursor:pointer;text-shadow:0 0 14px #ffb3d1}
+.med i{box-shadow:0 0 16px rgba(255,179,209,.65);display:grid;place-items:center;width:52px;height:42px;border-radius:16px;border:1px solid rgba(240,120,150,.6);background:radial-gradient(circle at 35% 30%,rgba(255,194,214,.35),rgba(224,96,127,.16))}
+.med:active i{transform:scale(.93)}.med svg{filter:drop-shadow(0 0 5px #ffb3d1);width:29px;height:29px;fill:none;stroke:#ffd9e1;stroke-width:1.8;stroke-linecap:round}
 #count{text-align:center}.kies{display:grid;gap:8px}#z4{grid-column:1/-1;background:linear-gradient(#1c1f55,#6b5b9a)}
 .bg i.p{background:var(--c);width:var(--w,6px);height:var(--w,6px);box-shadow:0 0 8px var(--c);animation:var(--a) var(--t,8s) ease-in-out infinite}
 @keyframes rise{from{top:100%;opacity:0}30%{opacity:.8}to{top:10%;opacity:0;translate:20px 0}}@keyframes fire{50%{translate:18px -14px;opacity:.15}}
 .fly,.ball{position:absolute;font-size:22px}.fly{top:14%;animation:fly 18s linear infinite}@keyframes fly{from{left:-10%}to{left:110%}}
-.ball{right:8%;top:34%;animation:fire 6s ease-in-out infinite}</style>
+.ball{right:8%;top:34%;animation:fire 6s ease-in-out infinite}#nieuw .add{display:grid;gap:8px}
+</style>
 <script>
 (()=>{const bg=n=>document.querySelector('#z'+n+' .bg');
 const bits=(n,c,a,t,w)=>{for(let k=0;k<6;k++)bg(n).insertAdjacentHTML('beforeend',`<i class="p" style="left:${8+k*16}%;top:${15+k*29%70}%;--c:${c};--a:${a};--t:${t}s;--w:${w}px;animation-delay:-${k*1.7}s"></i>`)};
