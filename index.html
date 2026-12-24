@@ -13,10 +13,11 @@ const show=()=>{const m=new Map(docs.map(([id,d])=>[id,{...d}]));
 const keep=d=>{docs=d;try{localStorage.setItem('dates',JSON.stringify(d))}catch(e){}};
 const get=async()=>{try{const r=await(await fetch(cfg.api+'?code='+encodeURIComponent(cfg.code))).json();if(r.error)throw 0;keep(r.docs);show()}catch(e){err()}};
 const post=o=>{if(o.op==='add')o.id='n'+Date.now()+Math.random().toString(36).slice(2,6);pending.push(o);show();
-  queue=queue.then(async()=>{try{const r=await(await fetch(cfg.api,{method:'POST',body:JSON.stringify({...o,code:cfg.code})})).json();if(r.error)throw 0;keep(r.docs)}
+  queue=queue.then(async()=>{try{const r=await(await fetch(cfg.api,{method:'POST',body:JSON.stringify({...o,code:cfg.code})})).json();if(r.error)throw 0;keep(r.docs);
+      if(o.op==='add')fetch(cfg.api,{method:'POST',body:JSON.stringify({op:'draw',code:cfg.code})}).then(get)}
     catch(e){alert('Opslaan is niet gelukt. Probeer het nog eens.')}pending.splice(pending.indexOf(o),1);show()});
   return Promise.resolve({id:o.id})};
-const db={collection:()=>({onSnapshot(a,b){cb=a;err=b;if(docs.length)show();get();setInterval(()=>{if(!document.hidden&&!pending.length)get()},30000)},add:d=>post({op:'add',data:d})}),
+const db={collection:()=>({onSnapshot(a,b){cb=a;err=b;if(docs.length)show();get();setInterval(()=>{if(!document.hidden&&!pending.length)get()},10000)},add:d=>post({op:'add',data:d})}),
   doc:p=>({update:d=>post({op:'update',id:p.split('/')[1],data:d})})};
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}};
 window.claude={use:async n=>n==='db'?(cfg&&db):n==='downloads'?downloads:null};
