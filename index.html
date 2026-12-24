@@ -4,11 +4,19 @@
 <script>
 // vervangt de Claude-opslag door je eigen Apps Script
 (()=>{let cfg=null;try{cfg=JSON.parse(localStorage.getItem('koppeling'))}catch(e){}
-let cb,err,last='';
-const get=async()=>{try{const r=await(await fetch(cfg.api+'?code='+encodeURIComponent(cfg.code))).json();if(r.error)throw 0;
-  const t=JSON.stringify(r.docs);if(t!==last){last=t;cb({docs:r.docs.map(([id,d])=>({id,data:()=>d}))})}}catch(e){err()}};
-const post=async o=>{const r=await(await fetch(cfg.api,{method:'POST',body:JSON.stringify({...o,code:cfg.code})})).json();if(r.error)throw r.error;await get()};
-const db={collection:()=>({onSnapshot(a,b){cb=a;err=b;get();setInterval(()=>{if(!document.hidden)get()},20000)},add:d=>post({op:'add',data:d})}),
+let cb,err,last='',docs=[],pending=[],queue=Promise.resolve();
+try{docs=JSON.parse(localStorage.getItem('dates'))||[]}catch(e){}
+// toon meteen: serverstand plus wat nog onderweg is
+const show=()=>{const m=new Map(docs.map(([id,d])=>[id,{...d}]));
+  for(const o of pending)m.set(o.id,{...m.get(o.id),...o.data});
+  const t=JSON.stringify([...m]);if(t!==last){last=t;cb({docs:[...m].map(([id,d])=>({id,data:()=>d}))})}};
+const keep=d=>{docs=d;try{localStorage.setItem('dates',JSON.stringify(d))}catch(e){}};
+const get=async()=>{try{const r=await(await fetch(cfg.api+'?code='+encodeURIComponent(cfg.code))).json();if(r.error)throw 0;keep(r.docs);show()}catch(e){err()}};
+const post=o=>{if(o.op==='add')o.id='n'+Date.now()+Math.random().toString(36).slice(2,6);pending.push(o);show();
+  queue=queue.then(async()=>{try{const r=await(await fetch(cfg.api,{method:'POST',body:JSON.stringify({...o,code:cfg.code})})).json();if(r.error)throw 0;keep(r.docs)}
+    catch(e){alert('Opslaan is niet gelukt. Probeer het nog eens.')}pending.splice(pending.indexOf(o),1);show()});
+  return Promise.resolve({id:o.id})};
+const db={collection:()=>({onSnapshot(a,b){cb=a;err=b;if(docs.length)show();get();setInterval(()=>{if(!document.hidden&&!pending.length)get()},30000)},add:d=>post({op:'add',data:d})}),
   doc:p=>({update:d=>post({op:'update',id:p.split('/')[1],data:d})})};
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}};
 window.claude={use:async n=>n==='db'?(cfg&&db):n==='downloads'?downloads:null};
@@ -17,7 +25,7 @@ addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i);
   $('linkForm').onsubmit=e=>{e.preventDefault();const api=$('api').value.trim(),code=$('code').value.trim();
     if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)||!code){$('linkState').textContent='Vul de /exec-link en de code in.';return}
     localStorage.setItem('koppeling',JSON.stringify({api,code}));location.reload()};
-  $('unlink').onclick=()=>{localStorage.removeItem('koppeling');location.reload()}})})();
+  $('unlink').onclick=()=>{localStorage.removeItem('koppeling');localStorage.removeItem('dates');location.reload()}})})();
 </script>
 <title>Onze datewereld</title>
 <meta name="claude:search" content="Gedeelde date-bucketlist voor twee als speels tafereel: Ingedeeld in eropuit of thuis en actief of ontspannen. Elk idee is een tekening die tot leven komt als de date gedaan is. Hartje voor favorieten, cijfers, willekeurige date kiezen.">
