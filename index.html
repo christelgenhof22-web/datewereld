@@ -297,9 +297,9 @@ $('import').onclick=async()=>{if(!db||!loaded){say('Nog geen verbinding, dus dit
 <style>.hero{position:relative;text-align:center;padding:28px 0 18px}.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(38px,11vw,68px);margin:8px 0 14px;text-shadow:0 0 18px #ffb3d1}
 .hero h1 span{font-size:.3em;color:#ffd166;animation:tw 2s ease-in-out infinite alternate}#music{position:absolute;right:6px;top:0;background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:8px;cursor:pointer}
 .meds{display:flex;justify-content:center;gap:34px}
-.med{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#ffe3ea;font:italic 600 15px 'Cormorant Garamond',serif;cursor:pointer;text-shadow:0 0 14px #ffb3d1}
-.med i{box-shadow:0 0 16px rgba(255,179,209,.65);display:grid;place-items:center;width:52px;height:42px;border-radius:16px;border:1px solid rgba(240,120,150,.6);background:radial-gradient(circle at 35% 30%,rgba(255,194,214,.35),rgba(224,96,127,.16))}
-.med:active i{transform:scale(.93)}.med svg{filter:drop-shadow(0 0 5px #ffb3d1);width:29px;height:29px;fill:none;stroke:#ffd9e1;stroke-width:1.8;stroke-linecap:round}
+.med{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#ffe3ea;font:italic 600 15px 'Cormorant Garamond',serif;cursor:pointer;text-shadow:0 0 9px rgba(255,179,209,.7)}
+.med i{box-shadow:0 0 10px rgba(255,179,209,.4);display:grid;place-items:center;width:52px;height:42px;border-radius:16px;border:1px solid rgba(240,120,150,.6);background:radial-gradient(circle at 35% 30%,rgba(255,194,214,.35),rgba(224,96,127,.16))}
+.med:active i{transform:scale(.93)}.med svg{filter:drop-shadow(0 0 3px rgba(255,179,209,.8));width:29px;height:29px;fill:none;stroke:#ffd9e1;stroke-width:1.8;stroke-linecap:round}
 #count{text-align:center}.kies{display:grid;gap:8px}#z4{grid-column:1/-1;background:linear-gradient(#1c1f55,#6b5b9a)}
 .bg i.p{background:var(--c);width:var(--w,6px);height:var(--w,6px);box-shadow:0 0 8px var(--c);animation:var(--a) var(--t,8s) ease-in-out infinite}
 @keyframes rise{from{top:100%;opacity:0}30%{opacity:.8}to{top:10%;opacity:0;translate:20px 0}}@keyframes fire{50%{translate:18px -14px;opacity:.15}}
@@ -327,5 +327,15 @@ addEventListener('pointerdown',e=>{if(on&&e.target!==btn)play()});
 btn.onclick=()=>{on=!(on&&timer);on?play():halt();show();try{localStorage.setItem('muziek',on?'aan':'uit')}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
 })();
+</script>
+<style>.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hero>:not(.sky):not(#music){position:relative}
+.sky i{position:absolute;border-radius:50%;background:#fff8e0;box-shadow:0 0 5px #ffe9b0;animation:tw ease-in-out infinite alternate}
+.sky b{position:absolute;left:-30px;color:#ff8fab;font-weight:400;animation:hart 14s linear infinite;opacity:0}
+@keyframes hart{0%{left:-30px;opacity:0;translate:0 0}3%{opacity:.9}12%{translate:0 -22px}22%{translate:0 6px}33%{left:105%;opacity:.9;translate:0 -18px}34%,100%{left:105%;opacity:0}}</style>
+<script>
+(()=>{const sky=document.createElement('div');sky.className='sky';sky.setAttribute('aria-hidden','true');
+for(let k=0;k<45;k++){const x=(k*37+11)%100,y=(k*53+7)%96,d=k%7?2:3.5;sky.insertAdjacentHTML('beforeend',`<i style="left:${x}%;top:${y}%;width:${d}px;height:${d}px;animation-duration:${1.5+k%5*.6}s;animation-delay:-${k%9*.4}s"></i>`)}
+sky.insertAdjacentHTML('beforeend','<b style="top:22%;font-size:20px;animation-delay:3s">♥</b><b style="top:62%;font-size:13px;animation-delay:10s">♥</b>');
+document.querySelector('.hero').prepend(sky)})();
 </script>
 </body></html>
