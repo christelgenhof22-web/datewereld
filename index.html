@@ -24,7 +24,7 @@ window.claude={use:async n=>n==='db'?(cfg&&db):n==='downloads'?downloads:null};
 addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i);
   $('linkState').textContent=cfg?'Gekoppeld aan jullie spreadsheet.':'Nog niet gekoppeld.';$('unlink').hidden=!cfg;$('link').open=!cfg;
   $('linkForm').onsubmit=e=>{e.preventDefault();const api=$('api').value.trim(),code=$('code').value.trim();
-    if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)||!code){$('linkState').textContent='Vul de /exec-link en de code in.';return}
+    if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)||!code){$('linkState').textContent='Vul de koppellink en de code in.';return}
     localStorage.setItem('koppeling',JSON.stringify({api,code}));location.reload()};
   $('unlink').onclick=()=>{localStorage.removeItem('koppeling');localStorage.removeItem('dates');location.reload()}})})();
 </script>
@@ -118,36 +118,37 @@ dialog div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <main class="wrap">
-<div class="bar"><div><h1>Onze datewereld</h1><p id="count">Elke date die jullie doen, komt tot leven.</p></div><button class="b primary" id="pick">Kies een date voor ons</button></div>
+<div class="hero"><button type="button" id="music" aria-label="Muziek aan of uit">♪</button><h1><span>✦</span> Onze DateWereld <span>✦</span></h1><button id="pick">Kies een date voor ons</button></div>
 <p id="msg" role="status">Dates ophalen…</p>
 <div class="world">
 <section class="zone" id="z0"><div class="bg" aria-hidden="true"><i style="left:8%"></i><i style="left:27%;animation-delay:-3s"></i><i style="left:52%;animation-delay:-6s"></i><i style="left:71%;animation-delay:-1.5s"></i><i style="left:92%;animation-delay:-7.5s"></i><svg style="left:10px" width="90" height="70" viewBox="0 0 90 70" fill="#24586b"><path d="M26 4L6 62h40zM62 24L46 66h32z"/></svg><svg style="right:14px" width="44" height="56" viewBox="0 0 44 56"><circle cx="22" cy="40" r="15" fill="#fff"/><circle cx="22" cy="18" r="10" fill="#fff"/><path d="M13 26h18" stroke="#ff6f7d" stroke-width="5"/><path d="M22 19l9 2-9 2z" fill="#f2933d"/><path d="M18 15h1M26 15h1" stroke="#222" stroke-width="3"/></svg></div><h2>Eropuit · actief</h2><div class="field"></div></section>
 <section class="zone" id="z1"><div class="bg" aria-hidden="true"><svg style="left:0;top:12px" width="100%" height="20" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 2Q50 22 100 6T200 4" fill="none" stroke="#3a2a3a"/><g fill="#ffd166"><ellipse class="tw" cx="30" cy="11" rx="2" ry="3"/><ellipse cx="65" cy="13" rx="2" ry="3"/><ellipse class="tw" cx="135" cy="8" rx="2" ry="3"/><ellipse cx="175" cy="8" rx="2" ry="3"/></g></svg><svg style="right:12px" width="34" height="90" viewBox="0 0 34 90"><circle class="tw" cx="17" cy="16" r="16" fill="#ffd166" opacity=".3"/><path d="M17 24v66M9 88h16" stroke="#2b2740" stroke-width="4"/><path d="M10 8h14l-3 16h-8z" fill="#ffe29a"/></svg><svg style="left:12px" width="60" height="46" viewBox="0 0 60 46"><path d="M8 20h44M30 20v24M18 44h24" stroke="#2b2740" stroke-width="4"/><path d="M22 8h7v11h-7zM34 10h6v9h-6z" fill="#f2b33d"/></svg></div><h2>Eropuit · ontspannen</h2><div class="field"></div></section>
 <section class="zone" id="z2"><div class="bg" aria-hidden="true"><svg style="left:12px" width="50" height="70" viewBox="0 0 50 70"><g class="sway" fill="#59c27a"><path d="M25 48Q0 36 6 18Q24 24 25 48Q26 14 40 6Q52 28 25 48Z"/></g><path d="M13 46h24l-4 22H17z" fill="#d99a52"/></svg><svg style="right:12px" width="76" height="48" viewBox="0 0 76 48"><rect x="4" y="22" width="18" height="24" rx="3" fill="#5aa9e6"/><rect x="28" y="28" width="18" height="18" rx="3" fill="#ffd166"/><path d="M60 46V24M68 46L64 20" stroke="#fff8ec" stroke-width="3"/><rect x="54" y="30" width="18" height="16" rx="3" fill="#ff6f7d"/></svg></div><h2>Thuis · actief</h2><div class="field"></div></section>
-<section class="zone" id="z3"><div class="bg" aria-hidden="true"><svg style="left:12px" width="76" height="44" viewBox="0 0 76 44" fill="#e8a447"><g class="breathe"><ellipse cx="36" cy="30" rx="28" ry="13"/><circle cx="60" cy="26" r="11"/><path d="M51 20l2-10 7 6zM62 16l8-6 1 11z"/></g><path d="M10 32Q-2 42 26 42" fill="none" stroke="#e8a447" stroke-width="6" stroke-linecap="round"/><path d="M55 26q3 2 5 0M63 26q3 2 5 0" fill="none" stroke="#4a2c10"/></svg><svg style="right:12px" width="48" height="96" viewBox="0 0 48 96"><path class="tw" d="M12 24L0 92h48L36 24z" fill="#ffd166" opacity=".16"/><path d="M24 24v70M14 94h20" stroke="#2b2740" stroke-width="3"/><path d="M14 4h20l6 22H8z" fill="#ffd166"/></svg></div><h2>Thuis · ontspannen</h2><div class="field"></div></section>
+<section class="zone" id="z3"><div class="bg" aria-hidden="true"><svg style="left:12px" width="76" height="44" viewBox="0 0 76 44" fill="#e8a447"><g class="breathe"><ellipse cx="36" cy="30" rx="28" ry="13"/><circle cx="60" cy="26" r="11"/><path d="M51 20l2-10 7 6zM62 16l8-6 1 11z"/></g><path d="M10 32Q-2 42 26 42" fill="none" stroke="#e8a447" stroke-width="6" stroke-linecap="round"/><path d="M55 26q3 2 5 0M63 26q3 2 5 0" fill="none" stroke="#4a2c10"/></svg><svg style="right:12px" width="48" height="96" viewBox="0 0 48 96"><path class="tw" d="M12 24L0 92h48L36 24z" fill="#ffd166" opacity=".16"/><path d="M24 24v70M14 94h20" stroke="#2b2740" stroke-width="3"/><path d="M14 4h20l6 22H8z" fill="#ffd166"/></svg></div><h2>Thuis · ontspannen</h2><div class="field"></div></section><section class="zone" id="z4"><div class="bg" aria-hidden="true"><svg style="left:0;bottom:0" width="100%" height="70" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 70L45 12 80 55 120 4 165 58 200 28V70z" fill="#3d4a86"/><path d="M45 12l-9 12 9-3 8 4zM120 4l-9 13 9-4 10 5z" fill="#fff"/></svg><span class="fly">✈️</span><span class="ball">🎈</span></div><h2>Grote avonturen</h2><div class="field"></div></section>
 </div>
 <div class="legend">
-<p><b>Ga met je muis over een tekening</b> (of tik erop) voor de knoppen.</p>
-<p><b>Gedaan</b> brengt de date tot leven. Hij krijgt een gouden gloed en een ✓.</p>
-<p><b>♥</b> betekent: deze wil ik heel graag doen.</p>
-<p><b>Meer</b> toont de uitleg bij de date en laat je hem naar een andere plek verhuizen. Na een date geef je daar een cijfer voor hoe leuk je hem vond.</p>
+<p><b>Tik op een tekening</b> om hem te openen.</p>
+<p><b>Gedaan</b> brengt de date tot leven, met een gouden gloed en een ✓.</p>
+<p><b>♥</b> Deze wil ik heel graag!</p>
+<p><b>Meer</b> voor de info, een ander vak of jullie cijfers.</p>
 </div>
   <form class="add" id="add">
     <input id="title" placeholder="Nieuw date-idee" required maxlength="120" aria-label="Nieuw date-idee">
     <input id="note" placeholder="Waar of extra info" maxlength="300" aria-label="Waar of extra info">
-    <select id="zone" aria-label="Plek"><option value="">Plek automatisch</option><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="3">Thuis · ontspannen</option></select>
+    <select id="zone" aria-label="Plek"><option value="">Vak: automatisch</option><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="4">Grote avonturen</option><option value="3">Thuis · ontspannen</option></select>
     <button class="b primary">Toevoegen</button>
   </form>
-  <details><summary>Plakken uit onze spreadsheet, of een kopie downloaden</summary>
+  <details hidden><summary>Plakken uit onze spreadsheet, of een kopie downloaden</summary>
     <p>Selecteer je cellen, kopieer en plak ze hieronder. Jullie kolommen met vinkje en idee werken direct; de voorkeurkolommen worden overgeslagen. Een kopregel wordt overgeslagen en bestaande dates ook.</p>
     <textarea id="paste" aria-label="Cellen uit de spreadsheet"></textarea>
     <button class="b" id="import">Importeren</button>
     <button class="b" id="export" hidden>Download als CSV</button>
   </details>
 </main>
-<details id="link"><summary>Spreadsheet koppelen</summary><p id="linkState"></p>
-<form class="add" id="linkForm"><input id="api" placeholder="Web-app-link (…/exec)" aria-label="Web-app-link"><input id="code" placeholder="Geheime code" aria-label="Geheime code"><button class="b primary">Koppelen</button><button class="b" type="button" id="unlink">Ontkoppelen</button></form></details>
-<dialog id="dlg"><h2 id="dT"></h2><p id="dN"></p><label>Plek <select id="dZ"><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="3">Thuis · ontspannen</option></select></label><div id="dQ"><p>Hoe leuk vonden we de date?</p><div id="dR"><label>Chris<select id="r1"></select></label><label>Eline<select id="r2"></select></label></div></div><div>
+<p id="count">Elke date die jullie doen, komt tot leven.</p><p style="text-align:center"><button class="b" type="button" id="upd" onclick="this.textContent='Bijwerken…';location.replace(location.pathname+'?v='+Date.now())">↻ App bijwerken</button></p><details id="link"><summary>Spreadsheet koppelen</summary><p id="linkState"></p>
+<form class="add" id="linkForm"><input id="api" placeholder="Koppellink" aria-label="Koppellink"><input id="code" placeholder="Geheime code" aria-label="Geheime code"><button class="b primary">Koppelen</button><button class="b" type="button" id="unlink">Ontkoppelen</button></form></details>
+<dialog id="vak"><h2>Uit welk vak?</h2><div class="kies"><button class="b" data-z="0">Eropuit · actief</button><button class="b" data-z="1">Eropuit · ontspannen</button><button class="b" data-z="2">Thuis · actief</button><button class="b" data-z="3">Thuis · ontspannen</button><button class="b" data-z="4">Grote avonturen</button><button class="b" data-z="x">Toch niet</button></div></dialog>
+<dialog id="dlg"><h2 id="dT"></h2><p id="dN"></p><label>Vak <select id="dZ"><option value="0">Eropuit · actief</option><option value="1">Eropuit · ontspannen</option><option value="2">Thuis · actief</option><option value="4">Grote avonturen</option><option value="3">Thuis · ontspannen</option></select></label><div id="dQ"><p>Hoe leuk vonden we de date?</p><div id="dR"><label>Chris<select id="r1"></select></label><label>Eline<select id="r2"></select></label></div></div><div>
   <button class="b" id="dUndo">Toch nog niet gedaan</button><button class="b" id="dDel">Verwijderen</button><button class="b primary" id="dClose">Sluiten</button></div></dialog>
 
 <script>
@@ -164,7 +165,7 @@ ICONS.pec="<g class=a><path d=\"M20 8L4 18l7 14 7-4v30h28V28l7 4 7-14-16-10q-12 
 ICONS.bord='<rect x="4" y="10" width="56" height="48" rx="5" fill="#f4e3bd"/><path d="M12 50H50V34H14V19H50" fill="none" stroke="#c9a86a" stroke-width="9"/><path d="M12 50H50V34H14V19H50" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 3"/><g class="a"><path d="M12 36l-5 14h10z" fill="#ef5b5b"/><circle cx="12" cy="36" r="4" fill="#ef5b5b"/></g><g class="b"><g class="hop"><path d="M50 5l-5 14h10z" fill="#ef5b5b"/><circle cx="50" cy="5" r="4" fill="#ef5b5b"/></g><path class="blink" d="M20 0l2 5 5 1-4 3 1 6-4-3-5 3 2-6-4-3h5z" fill="#ffd166"/></g>';
 const MATCH=[["bankdag|op de bank", "bank", 3], ["terwijl .* leest|\\blees|\\bboek", "boek", 3], ["\\bpec\\b", "pec", 1], ["\\bajax\\b", "ajax", 1], ["voetbal", "goal", 3], ["it takes|switch|gamen|videogame", "game", 2], ["stoofpe", "peer", 0], ["schaats", "schaats", 0], ["dans|salsa", "dans", 0], ["\\bgym|sporten|fitness", "gym", 0], ["koos|borrel|drankje|kroeg", "proost", 1], ["kerstmarkt|kerst", "kerst", 0], ["massage", "olie", 3], ["tegel", "tegel", 2], ["kaartje|brief", "kaart", 2], ["knutsel", "knutsel", 2], ["ijssalon|ijsje|dessert", "ijs", 0], ["muziek|concert", "muziek", 3], ["lego", "lego", 2], ["levenslijn|tijdlijn", "lijn", 2], ["nachtje|hotel|weekend|overnacht", "nacht", 1], ["wellness|sauna|\\bspa\\b", "well", 1], ["groot spel|bordspel|ticket|kolonisten", "bord", 3], ["spel|ticket|kolonisten|dobbel", "dobbel", 3], ["leer ", "lamp", 2], ["boer zoekt|\\btv\\b|kijken|serie", "tv", 3], ["armband|siera", "armband", 2], ["bioscoop|film", "film", 1], ["potten|keramiek", "potten", 0], ["gitaar", "gitaar", 0], ["chique|diner", "chic", 1], ["vreetschuur|burger|uit eten", "vreet", 1], ["kerk", "kerk", 1], ["humor|cabaret|comedy", "humor", 1]].map(([k,i,z])=>[new RegExp(k,'i'),i,z]);
 const look=t=>MATCH.find(m=>m[0].test(t))||[0,'cadeau',1];
-const zoneOf=d=>Number.isInteger(d.zone)&&d.zone>=0&&d.zone<4?d.zone:look(d.title)[2];
+const zoneOf=d=>Number.isInteger(d.zone)&&d.zone>=0&&d.zone<5?d.zone:/reis|reizen|wintersport|vakantie|ajax|citytrip|stedentrip|avontuur|nachtje|weekend(je)? weg/i.test(d.title)?4:look(d.title)[2];
 const nodes=new Map(),want=new Set();let sample=null,busy=false;
 // eigen tekening voor nieuwe dates: alleen toegestane vormen en attributen
 function paint(svg,art){const NS='http://www.w3.org/2000/svg',g={};
@@ -257,7 +258,9 @@ async function create(d){await db.collection('dates').add({note:'',done:false,do
 $('add').onsubmit=async e=>{e.preventDefault();const title=$('title').value.trim();if(!title)return;
   if(!db||!loaded){say('Nog geen verbinding, dus dit is niet opgeslagen.');return}
   try{await create({title,note:$('note').value.trim(),...($('zone').value&&{zone:+$('zone').value})});if(!MATCH.some(m=>m[0].test(title)))want.add(title);$('add').reset();say('Toegevoegd.');drawNew()}catch(x){fail()}};
-$('pick').onclick=()=>{const t=items.filter(i=>!i.done);if(!t.length){say('Er hangt nog niets om uit te kiezen.');return}
+$('pick').onclick=()=>$('vak').showModal();
+$('vak').onclick=e=>{const z=e.target.dataset.z;if(z===undefined)return;$('vak').close();if(z==='x')return;
+  const t=items.filter(i=>!i.done&&zoneOf(i)===+z);if(!t.length){say('In dit vak is niets meer te kiezen.');return}
   const o=t.filter(i=>i.id!==picked),p=o.length?o:t;picked=p[Math.floor(Math.random()*p.length)].id;render();
   document.querySelector('.it.pick')?.scrollIntoView({behavior:'smooth',block:'center'})};
 $('import').onclick=async()=>{if(!db||!loaded){say('Nog geen verbinding, dus dit is niet opgeslagen.');return}
@@ -289,4 +292,35 @@ $('import').onclick=async()=>{if(!db||!loaded){say('Nog geen verbinding, dus dit
 </script>
 
 
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>.hero{position:relative;text-align:center;padding:28px 0 18px}.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(38px,11vw,68px);margin:8px 0 14px;text-shadow:0 0 18px #ffb3d1}
+.hero h1 span{font-size:.3em;color:#ffd166;animation:tw 2s ease-in-out infinite alternate}#music{position:absolute;right:6px;top:0;background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:8px;cursor:pointer}
+#pick{font:400 22px 'Great Vibes',cursive;color:#fff3e0;background:rgba(255,255,255,.06);border:1px solid rgba(255,226,154,.45);border-radius:99px;padding:5px 20px;cursor:pointer}
+#count{text-align:center}.kies{display:grid;gap:8px}#z4{grid-column:1/-1;background:linear-gradient(#1c1f55,#6b5b9a)}
+.bg i.p{background:var(--c);width:var(--w,6px);height:var(--w,6px);box-shadow:0 0 8px var(--c);animation:var(--a) var(--t,8s) ease-in-out infinite}
+@keyframes rise{from{top:100%;opacity:0}30%{opacity:.8}to{top:10%;opacity:0;translate:20px 0}}@keyframes fire{50%{translate:18px -14px;opacity:.15}}
+.fly,.ball{position:absolute;font-size:22px}.fly{top:14%;animation:fly 18s linear infinite}@keyframes fly{from{left:-10%}to{left:110%}}
+.ball{right:8%;top:34%;animation:fire 6s ease-in-out infinite}</style>
+<script>
+(()=>{const bg=n=>document.querySelector('#z'+n+' .bg');
+const bits=(n,c,a,t,w)=>{for(let k=0;k<6;k++)bg(n).insertAdjacentHTML('beforeend',`<i class="p" style="left:${8+k*16}%;top:${15+k*29%70}%;--c:${c};--a:${a};--t:${t}s;--w:${w}px;animation-delay:-${k*1.7}s"></i>`)};
+const m=new Date().getMonth(),season=m>=2&&m<5?0:m<8&&m>=5?1:m>=8&&m<11?2:-1;
+if(season>=0){const [sky,ground,c,an,flora]=[['#6fb6e8','#8fd17a','#ffc2d6','snow','🌷 🌸 🦋'],['#4aa8e8','#f0d68a','#fff3a0','fire','🌻 ⛱️ 🌞'],['#b9774f','#8a5a32','#f2933d','snow','🍂 🍄 🍁']][season];
+  document.getElementById('z0').style.background=`linear-gradient(transparent calc(100% - 46px),${ground} 0),linear-gradient(#34406e,${sky})`;
+  bg(0).innerHTML=`<span style="position:absolute;bottom:8px;left:12px;font-size:28px">${flora}</span>`;bits(0,c,an,9,7)}
+bits(1,'#ffe27a','fire',5,5);bits(2,'#8fe0ff','rise',9,9);bits(3,'#ffb3c7','rise',12,6);bits(4,'#fff','tw',2.4,3);
+// zachte speeldoosmelodie
+let ac,out,timer,n=0;const btn=document.getElementById('music'),notes=[523,659,784,988,880,784,659,587,523,698,880,1047,988,784,659,587];
+let on=true;try{on=localStorage.getItem('muziek')!=='uit'}catch(e){}
+const tone=(f,v,len)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len)};
+const play=()=>{if(timer)return;if(!ac){ac=new AudioContext();out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
+    const d=ac.createDelay(),f=ac.createGain();d.delayTime.value=.42;f.gain.value=.35;out.connect(d);d.connect(f).connect(d);f.connect(ac.destination)}
+  ac.resume();timer=setInterval(()=>{tone(notes[n%16],.05,1.6);if(n%4===0)tone(notes[n%16]/4,.04,2.6);n++},560)};
+const halt=()=>{clearInterval(timer);timer=0};
+const show=()=>btn.style.opacity=on?1:.4;show();
+addEventListener('pointerdown',e=>{if(on&&e.target!==btn)play()});
+btn.onclick=()=>{on=!(on&&timer);on?play():halt();show();try{localStorage.setItem('muziek',on?'aan':'uit')}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+})();
+</script>
 </body></html>
